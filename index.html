@@ -207,6 +207,15 @@ footer{background:#fff;color:#77716a;border-color:#e9e5dc}.visitor-counter{borde
 /* Keep the admin area out of the public storefront; open it only with the owner URL fragment. */
 #admin{display:none!important}
 #admin:target{display:block!important}
+
+/* Compact order inbox with persistent unread markers */
+.order-card{margin:10px 0;border:1px solid #d9c79e;border-radius:12px;overflow:hidden;background:#fff}
+.order-summary{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;background:#fff!important;color:#28231b!important;box-shadow:none!important;border:0;border-radius:0;text-align:right}
+.order-summary:active{background:#faf6ed!important}
+.order-customer{display:flex;flex-direction:column;gap:3px;min-width:0}.order-customer strong{font-size:16px;color:#302719}.order-customer small{font-size:11px;color:#887b67;font-weight:400}
+.order-summary-meta{display:flex;align-items:center;gap:10px;white-space:nowrap;color:#80602b;font-size:12px}.order-new{display:inline-block;background:#b42318;color:white;border-radius:20px;padding:4px 9px;font-size:11px}
+.order-details{padding:14px;border-top:1px solid #eee3d0;color:#40382d}.order-details[hidden]{display:none}.order-products{display:grid;gap:9px;margin:12px 0}.order-product{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #eee3d0;border-radius:9px;background:#faf8f3}.order-product img,.order-no-image{width:70px;height:70px;flex:0 0 70px;object-fit:contain;border-radius:7px;background:#f1eadc}.order-no-image{display:grid;place-items:center;font-size:27px}.order-product-info{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px}.order-product-info strong{font-size:14px;color:#493719}.order-product-info small{color:#746b5d}.order-product-info b,.order-total{color:#946719}.order-details label{display:block;margin-top:14px}.order-details select{display:block;width:100%;max-width:320px;padding:10px;margin-top:6px;border:1px solid #d9c79e;border-radius:7px;background:#fff;color:#28231b}
+@media(max-width:600px){.order-summary{padding:13px 10px}.order-summary-meta{gap:6px;font-size:11px}.order-customer strong{font-size:14px}.order-product img,.order-no-image{width:58px;height:58px;flex-basis:58px}}
 </style></head>
 <body>
 <header class="site-header"><a class="brand" href="#" aria-label="Oudi PHARONIC الصفحة الرئيسية"><span class="brand-mark">𓋹</span><span class="brand-copy"><strong>GOLDEN ANKH</strong><small>THE SPIRIT OF ANCIENT EGYPT</small></span></a><nav class="main-nav"><a href="#shop">المعرض</a><a href="#about">عن المعرض</a><a class="nav-cart" href="#cart">السلة <span id="count">0</span></a><button id="installApp" hidden type="button">تثبيت التطبيق</button></nav></header>
@@ -286,7 +295,59 @@ async function deleteProduct(id){if(!confirm("تأكيد حذف المنتج؟")
 document.getElementById("productForm").addEventListener("submit",saveProduct);
 document.getElementById("showPricesToggle").addEventListener("change",()=>{document.getElementById("settingsSaveStatus").textContent="إعداد غير محفوظ — اضغط زر الحفظ"});
 document.getElementById("saveSettingsBtn").addEventListener("click",async()=>{const toggle=document.getElementById("showPricesToggle"),button=document.getElementById("saveSettingsBtn"),status=document.getElementById("settingsSaveStatus");toggle.disabled=true;button.disabled=true;status.textContent="جارٍ حفظ الإعداد...";try{const r=await fetch(API_BASE+"/api/settings",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+adminToken},body:JSON.stringify({showPrices:toggle.checked})});const d=await r.json();if(!r.ok)throw Error(d.error||"تعذر حفظ الإعداد");showPrices=d.showPrices;render();status.textContent="تم حفظ الإعداد وتفعيله بنجاح";document.getElementById("adminStatus").textContent=showPrices?"تم تفعيل إظهار الأسعار للزوار":"تم إخفاء الأسعار عن الزوار"}catch(err){toggle.checked=showPrices;status.textContent=err.message;document.getElementById("adminStatus").textContent=err.message}finally{toggle.disabled=false;button.disabled=false}});
-async function loadAdminOrders(){const box=document.getElementById("adminOrders");if(!adminToken){box.textContent="سجّل الدخول أولًا";return}box.textContent="جارٍ تحميل الطلبات...";try{const r=await fetch(API_BASE+"/api/orders",{headers:{"Authorization":"Bearer "+adminToken},cache:"no-store"});const data=await r.json();if(!r.ok)throw Error(data.error||"تعذر تحميل الطلبات");if(!data.length){box.textContent="لا توجد طلبات حتى الآن";return}const statuses=["جديد","تم التأكيد","قيد التجهيز","خرج للتوصيل","مكتمل","ملغي"];box.innerHTML=data.map(o=>'<article style="padding:14px;margin:10px 0;border:1px solid #e8dcc5;border-radius:10px;background:#fff"><strong>طلب '+esc(o.id)+'</strong><p>'+esc(o.name)+' — '+esc(o.phone)+'</p><p>'+esc(o.address)+'</p><p>'+o.items.map(i=>{const fallback=items.find(p=>Number(p.id)===Number(i.id));const image=i.image||fallback?.image||"";return '<div style="display:flex;align-items:center;gap:12px;padding:10px;margin:8px 0;border:1px solid #eee3d0;border-radius:9px;background:#fffaf1">'+(image?'<img src="'+esc(image)+'" alt="'+esc(i.name)+'" style="width:76px;height:76px;object-fit:contain;border-radius:7px;background:#f5eedf">':'<div style="width:76px;height:76px;display:grid;place-items:center;background:#f5eedf;border-radius:7px;font-size:28px">𓂀</div>')+'<div style="flex:1;min-width:0"><strong>'+esc(i.name)+'</strong>'+(i.description?'<div style="font-size:12px;color:#746b5d">'+esc(i.description)+'</div>':'')+'<div style="font-size:13px;color:#746b5d">الكمية: '+Number(i.qty)+' × '+Number(i.price).toLocaleString("en-US")+' جنيه</div><strong style="color:#946719">الإجمالي: '+Number(i.subtotal).toLocaleString("en-US")+' جنيه</strong></div></div>'}).join("")+'</p><strong>الإجمالي: '+Number(o.total).toLocaleString("en-US")+' جنيه</strong><p>تاريخ الطلب: '+new Date(o.createdAt).toLocaleString("ar-EG")+'</p><label>حالة الطلب</label><select data-order-id="'+esc(o.id)+'" style="display:block;padding:9px;margin:6px 0 0;border:1px solid #d9c79e;border-radius:7px">'+statuses.map(s=>'<option '+(o.status===s?'selected':'')+'>'+s+'</option>').join("")+'</select></article>').join("");box.querySelectorAll("select[data-order-id]").forEach(select=>select.addEventListener("change",async()=>{select.disabled=true;try{const r=await fetch(API_BASE+"/api/orders/"+encodeURIComponent(select.dataset.orderId),{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+adminToken},body:JSON.stringify({status:select.value})});const d=await r.json();if(!r.ok)throw Error(d.error||"تعذر تحديث الحالة")}catch(e){alert(e.message);loadAdminOrders()}finally{select.disabled=false}}))}catch(e){box.textContent=e.message}}
+async function loadAdminOrders(){
+ const box=document.getElementById("adminOrders");
+ if(!adminToken){box.textContent="سجّل الدخول أولًا";return}
+ box.textContent="جارٍ تحميل الطلبات...";
+ try{
+  const r=await fetch(API_BASE+"/api/orders",{headers:{"Authorization":"Bearer "+adminToken},cache:"no-store"});
+  const data=await r.json();
+  if(!r.ok)throw Error(data.error||"تعذر تحميل الطلبات");
+  if(!data.length){box.textContent="لا توجد طلبات حتى الآن";return}
+  const statuses=["جديد","تم التأكيد","قيد التجهيز","خرج للتوصيل","مكتمل","ملغي"];
+  box.innerHTML=data.map(o=>{
+   const detailsId="order-details-"+o.id;
+   return '<article class="order-card" data-order-card="'+esc(o.id)+'">'+
+    '<button type="button" class="order-summary" data-order-open="'+esc(o.id)+'">'+
+     '<span class="order-customer"><strong>'+esc(o.name)+'</strong><small>طلب بتاريخ '+new Date(o.createdAt).toLocaleString("ar-EG")+'</small></span>'+
+     '<span class="order-summary-meta">'+(o.viewed?'':'<b class="order-new">جديد</b>')+'<span>عرض التفاصيل　⌄</span></span>'+
+    '</button>'+
+    '<div class="order-details" id="'+detailsId+'" hidden>'+
+     '<p><strong>رقم الطلب:</strong> '+esc(o.id)+'</p><p><strong>الهاتف:</strong> '+esc(o.phone)+'</p><p><strong>العنوان:</strong> '+esc(o.address)+'</p>'+
+     (o.notes?'<p><strong>ملاحظات:</strong> '+esc(o.notes)+'</p>':'')+
+     '<div class="order-products">'+o.items.map(i=>{
+      const fallback=items.find(p=>Number(p.id)===Number(i.id));const image=i.image||fallback?.image||"";
+      return '<div class="order-product">'+(image?'<img src="'+esc(image)+'" alt="'+esc(i.name)+'">':'<div class="order-no-image">𓂀</div>')+
+       '<div class="order-product-info"><strong>'+esc(i.name)+'</strong>'+(i.description?'<small>'+esc(i.description)+'</small>':'')+
+       '<span>الكمية: '+Number(i.qty)+' × '+Number(i.price).toLocaleString("en-US")+' جنيه</span><b>الإجمالي: '+Number(i.subtotal).toLocaleString("en-US")+' جنيه</b></div></div>'
+     }).join("")+'</div>'+
+     '<strong class="order-total">إجمالي الطلب: '+Number(o.total).toLocaleString("en-US")+' جنيه</strong>'+
+     '<label>حالة الطلب</label><select data-order-id="'+esc(o.id)+'">'+statuses.map(s=>'<option '+(o.status===s?'selected':'')+'>'+s+'</option>').join("")+'</select>'+
+    '</div></article>';
+  }).join("");
+  box.querySelectorAll("[data-order-open]").forEach(button=>button.addEventListener("click",async()=>{
+   const id=button.dataset.orderOpen,details=document.getElementById("order-details-"+id);
+   if(!details.hidden){details.hidden=true;return}
+   details.hidden=false;
+   const card=button.closest(".order-card"),badge=button.querySelector(".order-new");
+   if(badge){
+    button.disabled=true;
+    try{
+     const seen=await fetch(API_BASE+"/api/orders/"+encodeURIComponent(id),{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+adminToken},body:JSON.stringify({viewed:true})});
+     const result=await seen.json();if(!seen.ok)throw Error(result.error||"تعذر تسجيل مشاهدة الطلب");
+     badge.remove();button.querySelector(".order-summary-meta span").textContent="تمت المشاهدة　⌃";
+    }catch(e){details.hidden=true;alert(e.message)}
+    finally{button.disabled=false}
+   }else{button.querySelector(".order-summary-meta span").textContent="إخفاء التفاصيل　⌃"}
+  }));
+  box.querySelectorAll("select[data-order-id]").forEach(select=>select.addEventListener("change",async()=>{
+   select.disabled=true;
+   try{const r=await fetch(API_BASE+"/api/orders/"+encodeURIComponent(select.dataset.orderId),{method:"PATCH",headers:{"Content-Type":"application/json","Authorization":"Bearer "+adminToken},body:JSON.stringify({status:select.value})});const d=await r.json();if(!r.ok)throw Error(d.error||"تعذر تحديث الحالة")}
+   catch(e){alert(e.message);loadAdminOrders()}
+   finally{select.disabled=false}
+  }));
+ }catch(e){box.textContent=e.message}
+}
 async function updateVisitorCounter(){const out=document.getElementById("visitorCount");try{let id=localStorage.getItem("oudi_visitor_id");if(!id){id=(crypto.randomUUID?crypto.randomUUID():("v"+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)));localStorage.setItem("oudi_visitor_id",id)}const r=await fetch(API_BASE+"/api/visitors",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});if(!r.ok)throw Error("counter unavailable");const d=await r.json();out.textContent=Number(d.count||0).toLocaleString("en-US")}catch(e){out.textContent="—";console.warn("Visitor counter:",e)}}
 render();drawCart();loadProducts();updateVisitorCounter();
 let deferredInstallPrompt=null;
