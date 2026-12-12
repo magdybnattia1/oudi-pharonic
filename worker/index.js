@@ -123,7 +123,7 @@ export default {
       const total=lines.reduce((sum,line)=>sum+line.subtotal,0);
       if(!Number.isFinite(total)||total<=0) return json({error:"إجمالي الطلب غير صالح"},400,headers);
       const id=crypto.randomUUID();
-      const order={id,createdAt:new Date().toISOString(),name,phone,address,notes,items:lines,total,status:"جديد"};
+      const order={id,createdAt:new Date().toISOString(),name,phone,address,notes,items:lines,total,status:"جديد",viewed:false};
       await env.PRODUCTS.put("order:"+id,JSON.stringify(order));
       return json({ok:true,orderId:id,total},201,headers);
     }
@@ -143,11 +143,16 @@ export default {
       const id=url.pathname.slice("/api/orders/".length);
       if(!/^[0-9a-f-]{36}$/i.test(id)) return json({error:"رقم الطلب غير صحيح"},400,headers);
       let body;try{body=await request.json()}catch{return json({error:"بيانات غير صحيحة"},400,headers)}
-      const allowed=["جديد","تم التأكيد","قيد التجهيز","خرج للتوصيل","مكتمل","ملغي"];
-      if(!allowed.includes(body.status)) return json({error:"حالة الطلب غير صحيحة"},400,headers);
       const key="order:"+id,raw=await env.PRODUCTS.get(key);
       if(!raw)return json({error:"الطلب غير موجود"},404,headers);
-      const order=JSON.parse(raw);order.status=body.status;order.updatedAt=new Date().toISOString();
+      const order=JSON.parse(raw);
+      if(body.viewed===true){order.viewed=true;order.viewedAt=new Date().toISOString();}
+      else{
+        const allowed=["جديد","تم التأكيد","قيد التجهيز","خرج للتوصيل","مكتمل","ملغي"];
+        if(!allowed.includes(body.status)) return json({error:"حالة الطلب غير صحيحة"},400,headers);
+        order.status=body.status;
+      }
+      order.updatedAt=new Date().toISOString();
       await env.PRODUCTS.put(key,JSON.stringify(order));
       return json(order,200,headers);
     }
