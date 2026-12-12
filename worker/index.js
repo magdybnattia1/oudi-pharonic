@@ -107,6 +107,50 @@ export default {
       await env.PRODUCTS.put("show_prices",String(body.showPrices));
       return json({showPrices:body.showPrices},200,headers);
     }
+
+    if (url.pathname === "/api/orders" && request.method === "POST") {
+      let body;
+      try { body = await request.json(); } catch { return json({error:"بيانات الطلب غير صحيحة"},400,headers); }
+      const name=String(body.name||"").trim(), phone=String(body.phone||"").trim(), address=String(body.address||"").trim(), notes=String(body.notes||"").trim();
+      if(name.length<2||name.length>100||phone.length<7||phone.length>25||address.length<5||address.length>500||notes.length>500) return json({error:"راجع الاسم ورقم الهاتف والعنوان"},400,headers);
+      if(!Array.isArray(body.items)||body.items.length<1||body.items.length>30) return json({error:"السلة فارغة أو تحتوي على عدد غير صالح من المنتجات"},400,headers);
+      const catalog=await readProducts(env), lines=[];
+      for(const entry of body.items){
+        const id=Number(entry.id), qty=Number(entry.qty), product=catalog.find(p=>Number(p.id)===id);
+        if(!product||!Number.isSafeInteger(qty)||qty<1||qty>50) return json({error:"يوجد منتج غير متاح أو كمية غير صحيحة"},400,headers);
+        lines.push({id:product.id,name:String(product.n).slice(0,150),price:Number(product.p),qty,subtotal:Number(product.p)*qty});
+      }
+      const total=lines.reduce((sum,line)=>sum+line.subtotal,0);
+      if(!Number.isFinite(total)||total<=0) return json({error:"إجمالي الطلب غير صالح"},400,headers);
+      const id=crypto.randomUUID();
+      const order={id,createdAt:new Date().toISOString(),name,phone,address,notes,items:lines,total,status:"جديد"};
+      await env.PRODUCTS.put("order:"+id,JSON.stringify(order));
+      return json({ok:true,orderId:id,total},201,headers);
+    }
+    if (url.pathname === "/api/orders" && request.method === "GET") {
+      if (!(await tokenValid(request,env))) return json({error:"غير مصرح"},401,headers);
+      let cursor, orders=[];
+      do {
+        const page=await env.PRODUCTS.list({prefix:"order:",cursor,limit:1000});
+        for(const key of page.keys){const raw=await env.PRODUCTS.get(key.name);if(raw){try{orders.push(JSON.parse(raw))}catch{}}}
+        cursor=page.list_complete?undefined:page.cursor;
+      } while(cursor);
+      orders.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+      return json(orders,200,headers);
+    }
+    if (url.pathname.startsWith("/api/orders/") && request.method === "PATCH") {
+      if (!(await tokenValid(request,env))) return json({error:"غير مصرح"},401,headers);
+      const id=url.pathname.slice("/api/orders/".length);
+      if(!/^[0-9a-f-]{36}$/i.test(id)) return json({error:"رقم الطلب غير صحيح"},400,headers);
+      let body;try{body=await request.json()}catch{return json({error:"بيانات غير صحيحة"},400,headers)}
+      const allowed=["جديد","تم التأكيد","قيد التجهيز","خرج للتوصيل","مكتمل","ملغي"];
+      if(!allowed.includes(body.status)) return json({error:"حالة الطلب غير صحيحة"},400,headers);
+      const key="order:"+id,raw=await env.PRODUCTS.get(key);
+      if(!raw)return json({error:"الطلب غير موجود"},404,headers);
+      const order=JSON.parse(raw);order.status=body.status;order.updatedAt=new Date().toISOString();
+      await env.PRODUCTS.put(key,JSON.stringify(order));
+      return json(order,200,headers);
+    }
     if (url.pathname === "/api/products" && request.method === "GET") return json(await readProducts(env),200,headers);
     if (url.pathname.startsWith("/api/products")) {
       if (!(await tokenValid(request,env))) return json({error:"غير مصرح"},401,headers);
