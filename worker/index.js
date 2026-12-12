@@ -118,7 +118,7 @@ export default {
       for(const entry of body.items){
         const id=Number(entry.id), qty=Number(entry.qty), product=catalog.find(p=>Number(p.id)===id);
         if(!product||!Number.isSafeInteger(qty)||qty<1||qty>50) return json({error:"يوجد منتج غير متاح أو كمية غير صحيحة"},400,headers);
-        lines.push({id:product.id,name:String(product.n).slice(0,150),price:Number(product.p),qty,subtotal:Number(product.p)*qty});
+        lines.push({id:product.id,name:String(product.n).slice(0,150),image:String(product.image||""),description:String(product.d||"").slice(0,500),price:Number(product.p),qty,subtotal:Number(product.p)*qty});
       }
       const total=lines.reduce((sum,line)=>sum+line.subtotal,0);
       if(!Number.isFinite(total)||total<=0) return json({error:"إجمالي الطلب غير صالح"},400,headers);
