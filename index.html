@@ -203,6 +203,10 @@ button,.btn{border-radius:2px}.admin-area{background:#fff;color:#171512;border:1
 footer{background:#fff;color:#77716a;border-color:#e9e5dc}.visitor-counter{border-radius:2px;background:#f7f6f3;border-color:#e6e1d8}
 @media(max-width:900px){.collection-grid,.collection-grid[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}}
 @media(max-width:560px){.site-header{min-height:66px;padding:8px 10px}.brand-mark{width:38px;height:38px;font-size:23px}.brand-copy strong{font-size:15px;letter-spacing:.7px}.brand-copy small{font-size:7px;letter-spacing:.7px}.main-nav{gap:7px}.main-nav a{font-size:10px}.hero{padding:36px 18px 30px}.wrap{padding:28px 13px}.section-title h2{font-size:21px}.collection-toolbar{gap:8px;padding:10px 0}.filter-toggle{font-size:11px;padding:8px}.collection-count{font-size:11px}.view-tools{gap:3px}.view-tools span{display:none}.view-btn{min-width:29px;padding:6px}.collection-grid,.collection-grid[data-cols="2"],.collection-grid[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 11px}.product-image{aspect-ratio:1/1}.info h3{font-size:12px}.info p{font-size:10px}.price{font-size:12px}.add{padding:8px 9px;font-size:10px}.share-product{padding:7px!important;font-size:9px}.filter-panel{flex-wrap:wrap}.filter-panel select{min-width:0;flex:1}}
+
+/* Keep the admin area out of the public storefront; open it only with the owner URL fragment. */
+#admin{display:none!important}
+#admin:target{display:block!important}
 </style></head>
 <body>
 <header class="site-header"><a class="brand" href="#" aria-label="Oudi PHARONIC الصفحة الرئيسية"><span class="brand-mark">𓋹</span><span class="brand-copy"><strong>GOLDEN ANKH</strong><small>THE SPIRIT OF ANCIENT EGYPT</small></span></a><nav class="main-nav"><a href="#shop">المعرض</a><a href="#about">عن المعرض</a><a class="nav-cart" href="#cart">السلة <span id="count">0</span></a><button id="installApp" hidden type="button">تثبيت التطبيق</button></nav></header>
