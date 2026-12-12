@@ -164,12 +164,51 @@ footer{background:#090806;border-color:#59431f;color:#b8aa91}
 .visitor-counter strong{color:#f0d28b}
 @media(max-width:650px){.site-header{min-height:72px;padding:9px 12px}.brand-mark{width:42px;height:42px;font-size:25px}.brand-copy strong{font-size:16px;letter-spacing:1.1px}.brand-copy small{font-size:7px;letter-spacing:1px}.main-nav{gap:8px}.main-nav a{font-size:11px}.hero{min-height:350px;padding:70px 6% 60px}.product-image{height:175px}.hero h1 span{font-size:22px}}
 
+
+/* GOLDEN ANKH — ANTIKATI-inspired collection layout */
+:root{--gold:#b58a3a;--gold2:#d5b36a;--ink:#171512;--paper:#fff;--muted:#77716a}
+body{background:#fff;color:#171512;font-family:Arial,Tahoma,sans-serif}
+.site-header{background:#fff;color:#171512;border-bottom:1px solid #e9e5dc;box-shadow:none;min-height:78px;padding:12px clamp(16px,5vw,72px)}
+.brand-mark{background:#171512;color:#d5b36a;border:1px solid #b58a3a;box-shadow:none}
+.brand-copy strong{color:#171512;font-family:Arial,sans-serif;letter-spacing:1.8px}
+.brand-copy small{color:#8d6a2c;letter-spacing:1.7px}
+.main-nav a{color:#27231d}.main-nav .nav-cart{background:#fff;border:1px solid #ded7ca;color:#27231d}.nav-cart span{background:#171512;color:#fff}
+.hero{min-height:0;padding:50px 8% 45px;background:#f7f6f3;border:0;overflow:hidden}
+.hero:before,.hero:after{display:none}.kicker{color:#98712d;font-size:11px;letter-spacing:3px}
+.hero h1{font-family:Arial,Tahoma,sans-serif;color:#171512;font-size:clamp(34px,5vw,54px);letter-spacing:1px;text-shadow:none;margin:9px 0}
+.hero h1 span{font-size:clamp(18px,2.4vw,25px);color:#6c6253;margin-top:8px}.hero p{color:#6f6a62;font-size:14px;margin-top:12px}
+.wrap{max-width:1440px;padding:42px clamp(14px,4vw,54px)}
+.section-title{text-align:right;margin:0 0 20px}.section-title h2{font-size:25px;color:#171512;font-weight:600}.section-title p{color:#77716a;font-size:13px}
+.collection-toolbar{display:flex;align-items:center;gap:18px;border-top:1px solid #e9e5dc;border-bottom:1px solid #e9e5dc;padding:14px 0;margin:20px 0 24px}
+.filter-toggle{background:#fff!important;color:#24211c!important;border:1px solid #d8d2c7!important;box-shadow:none!important;border-radius:2px;padding:9px 14px;font-weight:500}
+.collection-count{margin-inline-end:auto;color:#77716a;font-size:13px}.view-tools{display:flex;align-items:center;gap:6px;color:#77716a;font-size:12px}
+.view-btn{background:#fff!important;color:#5f584e!important;border:1px solid #ddd7cc!important;box-shadow:none!important;border-radius:2px;padding:7px 10px;min-width:34px}
+.view-btn.active{background:#171512!important;color:#fff!important;border-color:#171512!important}
+.filter-panel{display:flex;align-items:center;gap:10px;padding:14px;margin:-12px 0 22px;background:#f7f6f3;border:1px solid #e9e5dc}.filter-panel[hidden]{display:none}
+.filter-panel label{font-size:13px;color:#4b453c}.filter-panel select{min-width:190px;padding:9px;background:#fff;border:1px solid #d8d2c7;color:#24211c}
+.filter-panel button{background:transparent!important;color:#76551e!important;text-decoration:underline;box-shadow:none!important;padding:8px}
+.collection-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 20px}
+.collection-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.collection-grid[data-cols="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{border:0;border-radius:0;background:#fff;box-shadow:none;transition:opacity .2s}.card:hover{transform:none;box-shadow:none;border-color:transparent;opacity:.96}
+.product-image{height:auto;aspect-ratio:1/1;background:#f7f7f5;border:0;position:relative}.product-image img{padding:0;object-fit:contain;mix-blend-mode:multiply;cursor:zoom-in}.product-image .placeholder{color:#b58a3a}
+.product-badge{top:12px;right:12px;border:0;border-radius:0;background:#171512;color:#fff;padding:5px 10px;font-size:10px;font-weight:500;box-shadow:none}
+.info{padding:13px 0 0;background:#fff}.info h3{font-size:15px;font-weight:500;line-height:1.65;color:#25221d;margin:0 0 5px}
+.info p{font-size:12px;color:#8a8379;line-height:1.6;min-height:0;margin:0 0 10px}.info .row{border:0;padding-top:0;justify-content:flex-start;flex-wrap:wrap;gap:8px}
+.price{font-size:14px;color:#24211c;font-weight:600;margin-inline-end:auto}.add{background:#171512!important;color:#fff!important;border-radius:2px;padding:9px 13px;font-size:12px;box-shadow:none!important}
+.share-product{background:#fff!important;color:#6f5428!important;border:1px solid #e2d8c6!important;border-radius:2px;padding:8px!important;font-size:11px}
+.cart{background:#fff;border:1px solid #e6e1d8;border-radius:2px;box-shadow:none}.cart-heading{background:#f7f6f3;border-color:#e6e1d8}.cart-heading h3{color:#171512}
+.cart-icon{background:#ece8df;color:#5d4828;border-radius:2px}.cart-summary{background:#f7f6f3;border-color:#e6e1d8;border-radius:2px}.summary-total,.cartline .cart-product-price{color:#8d6828}
+button,.btn{border-radius:2px}.admin-area{background:#fff;color:#171512;border:1px solid #e6e1d8;box-shadow:none;border-radius:2px}
+.admin-area h2,.admin-area h3{color:#75551f}.admin-area input,.admin-area select,.admin-area textarea{background:#fff;color:#171512;border:1px solid #d8d2c7;border-radius:2px}
+footer{background:#fff;color:#77716a;border-color:#e9e5dc}.visitor-counter{border-radius:2px;background:#f7f6f3;border-color:#e6e1d8}
+@media(max-width:900px){.collection-grid,.collection-grid[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}}
+@media(max-width:560px){.site-header{min-height:66px;padding:8px 10px}.brand-mark{width:38px;height:38px;font-size:23px}.brand-copy strong{font-size:15px;letter-spacing:.7px}.brand-copy small{font-size:7px;letter-spacing:.7px}.main-nav{gap:7px}.main-nav a{font-size:10px}.hero{padding:36px 18px 30px}.wrap{padding:28px 13px}.section-title h2{font-size:21px}.collection-toolbar{gap:8px;padding:10px 0}.filter-toggle{font-size:11px;padding:8px}.collection-count{font-size:11px}.view-tools{gap:3px}.view-tools span{display:none}.view-btn{min-width:29px;padding:6px}.collection-grid,.collection-grid[data-cols="2"],.collection-grid[data-cols="4"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 11px}.product-image{aspect-ratio:1/1}.info h3{font-size:12px}.info p{font-size:10px}.price{font-size:12px}.add{padding:8px 9px;font-size:10px}.share-product{padding:7px!important;font-size:9px}.filter-panel{flex-wrap:wrap}.filter-panel select{min-width:0;flex:1}}
 </style></head>
 <body>
 <header class="site-header"><a class="brand" href="#" aria-label="Oudi PHARONIC الصفحة الرئيسية"><span class="brand-mark">𓋹</span><span class="brand-copy"><strong>GOLDEN ANKH</strong><small>THE SPIRIT OF ANCIENT EGYPT</small></span></a><nav class="main-nav"><a href="#shop">المعرض</a><a href="#about">عن المعرض</a><a class="nav-cart" href="#cart">السلة <span id="count">0</span></a><button id="installApp" hidden type="button">تثبيت التطبيق</button></nav></header>
 <section class="hero"><div class="kicker">THE SPIRIT OF ANCIENT EGYPT</div><h1>GOLDEN ANKH<br><span>حكاية من ذهب تبدأ من هنا</span></h1><p>اكتشف قطع ديكور وهدايا مستوحاة من جمال الفن المصري القديم، مصنوعة حديثًا لتضيف لمسة ملكية إلى مكانك.</p></section>
-<main class="wrap" id="shop"><div class="section-title"><h2>معرض GOLDEN ANKH</h2><p>اختار القطع اللي تعجبك واجمعها في السلة واطلبها مباشرة من الموقع</p></div>
-<div class="grid" id="products"></div>
+<main class="wrap" id="shop"><div class="section-title"><h2>Products</h2><p>اكتشف مجموعتنا من القطع المستوحاة من الفن المصري القديم</p></div>
+<div class="collection-toolbar" aria-label="أدوات عرض المنتجات"><button type="button" class="filter-toggle" id="filterToggle">☷ تصفية المنتجات</button><div class="collection-count" id="collectionCount">المنتجات</div><div class="view-tools"><span>عرض</span><button type="button" class="view-btn" data-cols="2" aria-label="عمودان">Ⅱ</button><button type="button" class="view-btn active" data-cols="3" aria-label="ثلاثة أعمدة">▦</button><button type="button" class="view-btn" data-cols="4" aria-label="أربعة أعمدة">▦</button></div></div><div class="filter-panel" id="filterPanel" hidden><label for="productFilter">التصنيف</label><select id="productFilter"><option value="">كل المنتجات</option></select><button type="button" id="clearFilter">إلغاء التصفية</button></div><div class="grid collection-grid" id="products" data-cols="3"></div>
 <section class="cart" id="cart"><div class="cart-heading"><div><span class="cart-eyebrow">YOUR SELECTION</span><h3>سلة المشتريات</h3><p>راجع اختياراتك قبل تأكيد الطلب</p></div><div class="cart-icon">🛍️</div></div><div id="cartItems" class="cart-items"><div class="cart-empty"><span>🛒</span><strong>سلتك فارغة حاليًا</strong><small>أضف القطع التي أعجبتك وسيتم عرضها هنا</small></div></div><div class="cart-summary"><div class="summary-label">الإجمالي</div><div class="summary-total"><span id="total">0</span> <small>EGP</small></div><button class="checkout-btn" type="button" onclick="openCheckout()">تأكيد الطلب <span>←</span></button><small class="secure-note">أكمل بياناتك لتسجيل الطلب داخل المتجر</small><form id="checkoutForm" hidden style="padding:18px 26px 24px;border-top:1px solid #eee3d0"><label for="customerName">الاسم بالكامل</label><input id="customerName" required maxlength="100" autocomplete="name" style="display:block;width:100%;padding:12px;margin:7px 0 14px;border:1px solid #dfd2b8;border-radius:8px"><label for="customerPhone">رقم الهاتف</label><input id="customerPhone" required maxlength="25" type="tel" autocomplete="tel" style="display:block;width:100%;padding:12px;margin:7px 0 14px;border:1px solid #dfd2b8;border-radius:8px"><label for="customerAddress">العنوان بالتفصيل</label><textarea id="customerAddress" required maxlength="500" autocomplete="street-address" rows="3" style="display:block;width:100%;padding:12px;margin:7px 0 14px;border:1px solid #dfd2b8;border-radius:8px"></textarea><label for="orderNotes">ملاحظات (اختياري)</label><textarea id="orderNotes" maxlength="500" rows="2" style="display:block;width:100%;padding:12px;margin:7px 0 14px;border:1px solid #dfd2b8;border-radius:8px"></textarea><button class="checkout-btn" type="submit">إرسال الطلب وحفظه</button><p id="checkoutStatus" role="status"></p></form></div></section>
 
 <section class="admin-area" id="admin"><h2>إدارة المعرض</h2><p style="color:var(--muted)">دخول خاص بصاحب المعرض فقط.</p>
@@ -178,7 +217,7 @@ footer{background:#090806;border-color:#59431f;color:#b8aa91}
 <label>السعر بالجنيه</label><input id="pPrice" type="number" min="0" required><label>الجملة أعلى صورة المنتج</label><input id="pTag" maxlength="45" placeholder="قطعة مميزة"><label>وصف المنتج</label><textarea id="pDesc"></textarea>
 <label>رابط صورة المنتج (اختياري)</label><input id="pImage" type="url" placeholder="https://..."><label>أو ارفع صورة من جهازك</label><input id="pImageFile" type="file" accept="image/*"><small style="color:var(--muted)">سيتم تصغير الصورة تلقائيًا قبل حفظها.</small><img id="pImagePreview" alt="معاينة الصورة" hidden style="max-width:180px;max-height:180px;object-fit:contain;border:1px solid #59431f;border-radius:8px;margin:8px 0">
 <div class="admin-actions"><button type="submit">حفظ المنتج</button><button type="button" class="secondary" onclick="resetProductForm()">منتج جديد</button><button type="button" class="secondary" onclick="adminLogout()">خروج</button></div></form><div id="adminProducts"></div><section style="margin-top:24px;border-top:1px solid #eadfc9;padding-top:18px"><h3>طلبات العملاء</h3><button type="button" onclick="loadAdminOrders()">عرض الطلبات</button><div id="adminOrders" style="margin-top:12px"></div></section></div><div id="adminStatus" role="status"></div></section>
-<section id="about" class="section-title" style="margin-top:55px"><h2>عن Oudi PHARONIC</h2><p>معرض لقطع الديكور والتحف المستوحاة من الحضارة المصرية القديمة، جميع المنتجات المعروضة صناعة حديثة وليست آثارًا أصلية.</p></section>
+<section id="about" class="section-title" style="margin-top:55px"><h2>عن GOLDEN ANKH</h2><p>معرض لقطع الديكور والتحف المستوحاة من الحضارة المصرية القديمة، جميع المنتجات المعروضة صناعة حديثة وليست آثارًا أصلية.</p></section>
 </main><div class="image-lightbox" id="imageLightbox" hidden role="dialog" aria-modal="true" aria-label="صورة المنتج بالحجم الكبير"><button type="button" id="closeLightbox" aria-label="إغلاق">×</button><img id="lightboxImage" alt=""></div>
 <footer>© 2026 GOLDEN ANKH — THE SPIRIT OF ANCIENT EGYPT<br><span class="visitor-counter">إجمالي الزوار: <strong id="visitorCount">...</strong></span></footer>
 <script>
@@ -188,8 +227,24 @@ let items=[];
 let cart=[];
 let showPrices=true;
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function render(){document.getElementById("products").innerHTML=items.map(x=>'<article class="card" id="product-'+Number(x.id)+'"><div class="product-image"><span class="product-badge">'+esc(x.tag||"قطعة مميزة")+'</span>'+(x.image?'<img src="'+esc(x.image)+'" alt="'+esc(x.n)+'" onclick="openProductImage(this.src,this.alt)" loading="lazy">':'<span class="placeholder">'+esc(x.e||"𓂀")+'</span>')+'</div><div class="info"><h3>'+esc(x.n)+'</h3><p>'+esc(x.d)+'</p><div class="row">'+(showPrices?'<span class="price">'+Number(x.p).toLocaleString("en-US")+' جنيه</span><button class="add" onclick="add('+Number(x.id)+')">أضف للسلة</button>':'<button class="add" onclick="add('+Number(x.id)+')">أضف للسلة</button>')+'<button class="share-product" onclick="shareProduct('+Number(x.id)+')">مشاركة ↗</button></div></div></article>').join("")}
+let activeProductTag="";
+let productColumns=3;
+function render(){
+ const grid=document.getElementById("products");
+ const tags=[...new Set(items.map(x=>String(x.tag||"").trim()).filter(Boolean))];
+ const filter=document.getElementById("productFilter");
+ if(filter){const current=filter.value;filter.innerHTML='<option value="">كل المنتجات</option>'+tags.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");filter.value=tags.includes(current)?current:activeProductTag;activeProductTag=filter.value;}
+ const visible=items.filter(x=>!activeProductTag||String(x.tag||"")===activeProductTag);
+ document.getElementById("collectionCount").textContent=visible.length+" منتج";
+ grid.dataset.cols=String(productColumns);
+ grid.innerHTML=visible.map(x=>'<article class="card" id="product-'+Number(x.id)+'"><div class="product-image">'+(x.image?'<img src="'+esc(x.image)+'" alt="'+esc(x.n)+'" onclick="openProductImage(this.src,this.alt)" loading="lazy">':'<span class="placeholder">'+esc(x.e||"𓋹")+'</span>')+(x.tag?'<span class="product-badge">'+esc(x.tag)+'</span>':'')+'</div><div class="info"><h3>'+esc(x.n)+'</h3><p>'+esc(x.d)+'</p><div class="row">'+(showPrices?'<span class="price">'+Number(x.p).toLocaleString("en-US")+' جنيه</span>':'')+'<button class="add" onclick="add('+Number(x.id)+')">أضف للسلة</button><button class="share-product" onclick="shareProduct('+Number(x.id)+')">مشاركة ↗</button></div></div></article>').join("");
+ document.querySelectorAll(".view-btn").forEach(b=>b.classList.toggle("active",Number(b.dataset.cols)===productColumns));
+}
 
+document.getElementById("filterToggle").addEventListener("click",()=>{const p=document.getElementById("filterPanel");p.hidden=!p.hidden;});
+document.getElementById("productFilter").addEventListener("change",e=>{activeProductTag=e.target.value;render();});
+document.getElementById("clearFilter").addEventListener("click",()=>{activeProductTag="";document.getElementById("productFilter").value="";render();});
+document.querySelectorAll(".view-btn").forEach(b=>b.addEventListener("click",()=>{productColumns=Number(b.dataset.cols);render();}));
 const imageLightbox=document.getElementById("imageLightbox");
 function openProductImage(src,alt){const im=document.getElementById("lightboxImage");im.src=src;im.alt=alt||"صورة المنتج";imageLightbox.hidden=false;document.body.style.overflow="hidden"}
 function closeProductImage(){imageLightbox.hidden=true;document.getElementById("lightboxImage").removeAttribute("src");document.body.style.overflow=""}
@@ -197,8 +252,8 @@ document.getElementById("closeLightbox").addEventListener("click",closeProductIm
 imageLightbox.addEventListener("click",e=>{if(e.target===imageLightbox)closeProductImage()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!imageLightbox.hidden)closeProductImage()});
 
-async function whatsappOrder(id){const product=items.find(x=>Number(x.id)===Number(id));if(!product)return;const message="مرحبًا، أريد طلب المنتج: "+product.n+"\nمن معرض OUDI PHARONIC";window.open("https://wa.me/201113912741?text="+encodeURIComponent(message),"_blank","noopener");}
-async function shareProduct(id){const p=items.find(x=>Number(x.id)===Number(id));if(!p)return;const url="https://oudi-pharonic.mangalefi.workers.dev/p/"+encodeURIComponent(id);const title="OUDI PHARONIC — "+p.n;const text="شاهد المنتج وسعره واطلبه من معرض OUDI PHARONIC";try{if(navigator.share){await navigator.share({title,text,url})}else{window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url),"_blank","noopener,noreferrer")}}catch(e){if(e.name!=="AbortError")window.prompt("انسخ رابط المنتج وشاركه:",url)}}
+async function whatsappOrder(id){const product=items.find(x=>Number(x.id)===Number(id));if(!product)return;const message="مرحبًا، أريد طلب المنتج: "+product.n+"\nمن معرض GOLDEN ANKH";window.open("https://wa.me/201113912741?text="+encodeURIComponent(message),"_blank","noopener");}
+async function shareProduct(id){const p=items.find(x=>Number(x.id)===Number(id));if(!p)return;const url="https://oudi-pharonic.mangalefi.workers.dev/p/"+encodeURIComponent(id);const title="GOLDEN ANKH — "+p.n;const text="شاهد المنتج وسعره واطلبه من معرض GOLDEN ANKH";try{if(navigator.share){await navigator.share({title,text,url})}else{window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url),"_blank","noopener,noreferrer")}}catch(e){if(e.name!=="AbortError")window.prompt("انسخ رابط المنتج وشاركه:",url)}}
 function openSharedProduct(){const id=new URLSearchParams(location.search).get("product");if(!id)return;const target=document.getElementById("product-"+CSS.escape(id));if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.style.outline="3px solid #c99a42";setTimeout(()=>target.style.outline="",3500)}}
 function add(id){let x=cart.find(a=>a.id===id);if(x)x.q++;else cart.push({...items.find(a=>a.id===id),q:1});drawCart()}
 function removeItem(id){cart=cart.filter(x=>x.id!==id);drawCart()}
