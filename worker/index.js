@@ -38,11 +38,12 @@ export default {
     const origin = request.headers.get("Origin") || "";
     const headers = cors(origin);
     const url = new URL(request.url);
-    const mediaId = url.pathname.startsWith("/media/") ? Number(url.pathname.slice(7)) : NaN;
+    const mediaParts = url.pathname.startsWith("/media/") ? url.pathname.slice(7).split("/") : []; const mediaId = Number(mediaParts[0]); const mediaIndex = mediaParts.length>1 ? Number(mediaParts[1]) : 0;
     if (request.method === "GET" && Number.isSafeInteger(mediaId) && mediaId > 0) {
       const product = (await readProducts(env)).find(p => Number(p.id) === mediaId);
-      if (!product || !product.image) return new Response("الصورة غير موجودة", {status:404});
-      const source = String(product.image);
+      const gallery = product && Array.isArray(product.images) && product.images.length ? product.images : (product && product.image ? [product.image] : []); const selectedImage = gallery[Number.isSafeInteger(mediaIndex) && mediaIndex>=0 ? mediaIndex : 0];
+      if (!product || !selectedImage) return new Response("الصورة غير موجودة", {status:404});
+      const source = String(selectedImage);
       const dataMatch = source.match(/^data:(image[^;]+);base64,([A-Za-z0-9+/=]+)$/);
       if (dataMatch) {
         const binary = atob(dataMatch[2]);
@@ -163,8 +164,8 @@ export default {
       if (request.method === "POST") {
         let p; try { p=await request.json(); } catch { return json({error:"بيانات غير صحيحة"},400,headers); }
         if (!p.n || !Number.isFinite(Number(p.p)) || Number(p.p)<0) return json({error:"أدخل اسم المنتج والسعر بشكل صحيح"},400,headers);
-        p={...p,id:Date.now(),p:Number(p.p),e:p.e||"𓂀",d:p.d||"",image:p.image||""};
-        products.push(p); await env.PRODUCTS.put("catalog",JSON.stringify(products)); return json(p,201,headers);
+        const images=Array.isArray(p.images)?p.images.filter(x=>typeof x==="string").slice(0,5):(p.image?[p.image]:[]); p={...p,id:Date.now(),p:Number(p.p),e:p.e||"𓂀",d:p.d||"",images,image:images[0]||p.image||""};
+        products.unshift(p); await env.PRODUCTS.put("catalog",JSON.stringify(products)); return json(p,201,headers);
       }
       const id = Number(url.pathname.split("/").pop());
       const index = products.findIndex(p=>p.id===id);
@@ -172,7 +173,7 @@ export default {
         if(index<0) return json({error:"المنتج غير موجود"},404,headers);
         let p; try { p=await request.json(); } catch { return json({error:"بيانات غير صحيحة"},400,headers); }
         if (!p.n || !Number.isFinite(Number(p.p)) || Number(p.p)<0) return json({error:"أدخل اسم المنتج والسعر بشكل صحيح"},400,headers);
-        products[index]={...products[index],...p,id,p:Number(p.p)}; await env.PRODUCTS.put("catalog",JSON.stringify(products)); return json(products[index],200,headers);
+        const images=Array.isArray(p.images)?p.images.filter(x=>typeof x==="string").slice(0,5):(p.image?[p.image]:(products[index].images||[])); products[index]={...products[index],...p,id,p:Number(p.p),images,image:images[0]||p.image||products[index].image||""}; await env.PRODUCTS.put("catalog",JSON.stringify(products)); return json(products[index],200,headers);
       }
       if (request.method === "DELETE") {
         if(index<0) return json({error:"المنتج غير موجود"},404,headers);
