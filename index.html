@@ -373,13 +373,14 @@ let activeProductTag="";
 let productColumns=2;
 function render(){
  const grid=document.getElementById("products");
+ if(!grid.dataset.productNavigation){grid.dataset.productNavigation="1";grid.addEventListener("click",e=>{const card=e.target.closest("[data-product-id]");if(card&&grid.contains(card))showProduct(card.dataset.productId)});grid.addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const card=e.target.closest("[data-product-id]");if(card&&grid.contains(card)){e.preventDefault();showProduct(card.dataset.productId)}})}
  const tags=[...new Set(items.map(x=>String(x.tag||"").trim()).filter(Boolean))];
  const filter=document.getElementById("productFilter");
  if(filter){const current=filter.value;filter.innerHTML='<option value="">كل المنتجات</option>'+tags.map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join("");filter.value=tags.includes(current)?current:activeProductTag;activeProductTag=filter.value;}
  const visible=items.filter(x=>!activeProductTag||String(x.tag||"")===activeProductTag);
  document.getElementById("collectionCount").textContent=visible.length+" منتج";
  grid.dataset.cols=String(productColumns);
- grid.innerHTML=visible.map(x=>{const photos=Array.isArray(x.images)&&x.images.length?x.images:(x.image?[x.image]:[]);const main=photos[0]||"";return '<article class="card product-card-click" id="product-'+Number(x.id)+'" role="link" tabindex="0" onclick="showProduct('+Number(x.id)+')" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();showProduct('+Number(x.id)+')}"><div class="product-image">'+(main?'<img src="'+esc(main)+'" alt="'+esc(x.n)+'" loading="lazy">':'<span class="placeholder">𓋹</span>')+(x.tag?'<span class="product-badge">'+esc(x.tag)+'</span>':'')+'</div><div class="info"><h3>'+esc(x.n)+'</h3><div class="row price-row">'+(showPrices?'<span class="price">'+(x.oldPrice?'<s style="color:#999;font-weight:400;margin-inline-end:7px">'+Number(x.oldPrice).toLocaleString("en-US")+'</s> ':'')+Number(x.p).toLocaleString("en-US")+' جنيه</span>':'')+'</div></div></article>'}).join("");
+ grid.innerHTML=visible.map(x=>{const photos=Array.isArray(x.images)&&x.images.length?x.images:(x.image?[x.image]:[]);const main=photos[0]||"";return '<article class="card product-card-click" data-product-id="'+esc(x.id)+'" id="product-'+esc(x.id)+'" role="link" tabindex="0"><div class="product-image">'+(main?'<img src="'+esc(main)+'" alt="'+esc(x.n)+'" loading="lazy">':'<span class="placeholder">𓋹</span>')+(x.tag?'<span class="product-badge">'+esc(x.tag)+'</span>':'')+'</div><div class="info"><h3>'+esc(x.n)+'</h3><div class="row price-row">'+(showPrices?'<span class="price">'+(x.oldPrice?'<s style="color:#999;font-weight:400;margin-inline-end:7px">'+Number(x.oldPrice).toLocaleString("en-US")+'</s> ':'')+Number(x.p).toLocaleString("en-US")+' جنيه</span>':'')+'</div></div></article>'}).join("");
  document.querySelectorAll(".view-btn").forEach(b=>b.classList.toggle("active",Number(b.dataset.cols)===productColumns));
  if(currentPage==="product"&&currentDetailId)renderProductDetails(currentDetailId);
 }
