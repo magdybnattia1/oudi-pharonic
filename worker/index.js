@@ -100,7 +100,7 @@ export default {
       } while (cursor);
       return json({count},200,headers);
     }
-    if (url.pathname === "/api/settings" && request.method === "GET") return json({showPrices:(await env.PRODUCTS.get("show_prices")) !== "false"},200,headers);
+    if (url.pathname === "/api/settings" && request.method === "GET") return json({showPrices:(await env.PRODUCTS.get("show_prices")) !== "false"},200,{...headers,"Cache-Control":"public, max-age=15, stale-while-revalidate=45"});
     if (url.pathname === "/api/settings" && request.method === "POST") {
       if (!(await tokenValid(request,env))) return json({error:"غير مصرح"},401,headers);
       let body; try { body=await request.json(); } catch { return json({error:"بيانات غير صحيحة"},400,headers); }
@@ -166,7 +166,7 @@ export default {
       await env.PRODUCTS.delete(key);
       return json({ok:true},200,headers);
     }
-    if (url.pathname === "/api/products" && request.method === "GET") return json(await readProducts(env),200,headers);
+    if (url.pathname === "/api/products" && request.method === "GET") return json(await readProducts(env),200,{...headers,"Cache-Control":"public, max-age=15, stale-while-revalidate=45"});
     if (url.pathname.startsWith("/api/products")) {
       if (!(await tokenValid(request,env))) return json({error:"غير مصرح"},401,headers);
       let products = await readProducts(env);
