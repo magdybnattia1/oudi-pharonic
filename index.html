@@ -486,6 +486,7 @@ async function loadAdminOrders(){
      }).join("")+'</div>'+
      '<strong class="order-total">إجمالي الطلب: '+Number(o.total).toLocaleString("en-US")+' جنيه</strong>'+
      '<label>حالة الطلب</label><select data-order-id="'+esc(o.id)+'">'+statuses.map(s=>'<option '+(o.status===s?'selected':'')+'>'+s+'</option>').join("")+'</select>'+
+     '<button type="button" class="secondary" data-order-delete="'+esc(o.id)+'" style="margin-top:10px;background:#8b3027;color:#fff">حذف الطلب</button>'+
     '</div></article>';
   }).join("");
   box.querySelectorAll("[data-order-open]").forEach(button=>button.addEventListener("click",async()=>{
@@ -502,6 +503,17 @@ async function loadAdminOrders(){
     }catch(e){details.hidden=true;alert(e.message)}
     finally{button.disabled=false}
    }else{button.querySelector(".order-summary-meta span").textContent="إخفاء التفاصيل　⌃"}
+  }));
+  box.querySelectorAll("[data-order-delete]").forEach(button=>button.addEventListener("click",async()=>{
+   const id=button.dataset.orderDelete;
+   if(!confirm("هل أنت متأكد من حذف هذا الطلب نهائيًا؟"))return;
+   button.disabled=true;
+   try{
+    const r=await fetch(API_BASE+"/api/orders/"+encodeURIComponent(id),{method:"DELETE",headers:{"Authorization":"Bearer "+adminToken}});
+    const d=await r.json();if(!r.ok)throw Error(d.error||"تعذر حذف الطلب");
+    button.closest(".order-card").remove();
+    if(!box.querySelector(".order-card"))box.textContent="لا توجد طلبات حتى الآن";
+   }catch(e){alert(e.message);button.disabled=false}
   }));
   box.querySelectorAll("select[data-order-id]").forEach(select=>select.addEventListener("change",async()=>{
    select.disabled=true;
