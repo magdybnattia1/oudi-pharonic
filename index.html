@@ -343,6 +343,12 @@ footer{background:#090909!important;border-color:#30291d!important;color:#aaa092
 .detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}.detail-actions button{min-height:52px;font-size:15px}.detail-actions .buy-now{background:#17130d!important;color:#e5c77f!important;border:1px solid #b58a3a;box-shadow:none}.detail-note{display:block;color:#a99b80;margin-top:14px}
 .related-products{margin-top:65px;padding-top:30px;border-top:1px solid #59431f}.related-products h2{color:#d5b36a;margin:0}.related-products>p{color:#a99b80;margin:4px 0 22px}.related-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.related-grid .product-image{height:190px}.related-grid .info h3{font-size:15px}.cart[hidden],.product-details-page[hidden]{display:none!important}
 @media(max-width:700px){.detail-layout{grid-template-columns:1fr;gap:18px}.detail-main-image{height:340px;min-height:280px}.detail-info{padding:0 3px}.detail-info h1{font-size:25px}.related-products{margin-top:42px}.related-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.related-grid .product-image{height:145px}.related-grid .info{padding:10px}.related-grid .info h3{font-size:13px}}
+/* Dedicated product page: keep the selected item on its own clean screen */
+body.product-view .hero{display:none!important}
+body.product-view #shop{padding-top:24px;min-height:75vh}
+body.product-view #shop>.section-title,body.product-view #shop>.collection-toolbar,body.product-view #shop>#filterPanel,body.product-view #shop>#products{display:none!important}
+body.product-view #productDetails{display:block!important;max-width:1180px;margin:0 auto}
+body.product-view #admin,body.product-view footer{display:none!important}
 </style></head>
 <body>
 <header class="site-header"><a class="brand" href="#" aria-label="Oudi PHARONIC الصفحة الرئيسية"><span class="brand-mark">𓋹</span><span class="brand-copy"><strong>GOLDEN ANKH</strong><small>THE SPIRIT OF ANCIENT EGYPT</small></span></a><nav class="main-nav"><a href="#shop">المعرض</a><a href="#about">عن المعرض</a><a class="nav-cart" href="#cart">السلة <span id="count">0</span></a><button id="installApp" hidden type="button">تثبيت التطبيق</button></nav></header>
@@ -394,10 +400,10 @@ function renderProductDetails(id){
 }
 function setDetailPhoto(i){window.detailPhotoIndex=i;renderProductDetails(currentDetailId)}
 function moveDetailPhoto(step){const p=items.find(x=>Number(x.id)===Number(currentDetailId));if(!p)return;const photos=Array.isArray(p.images)&&p.images.length?p.images:(p.image?[p.image]:[]);if(photos.length){window.detailPhotoIndex=(Number(window.detailPhotoIndex||0)+step+photos.length)%photos.length;renderProductDetails(currentDetailId)}}
-function setPage(page,id){currentPage=page;currentDetailId=page==="product"?Number(id):null;const home=page==="home";document.querySelector("#shop .section-title").hidden=!home;document.querySelector("#shop .collection-toolbar").hidden=!home;document.getElementById("filterPanel").hidden=true;document.getElementById("products").hidden=!home;document.getElementById("productDetails").hidden=page!=="product";document.getElementById("cart").hidden=page!=="cart";if(page==="product")renderProductDetails(id);if(page==="cart")drawCart();window.scrollTo({top:0,behavior:"smooth"})}
-function showProduct(id){window.detailPhotoIndex=0;history.pushState(null,"","#product-"+Number(id));setPage("product",id)}
+function setPage(page,id){currentPage=page;currentDetailId=page==="product"?Number(id):null;const home=page==="home";document.body.classList.toggle("product-view",page==="product");document.body.classList.toggle("cart-view",page==="cart");document.querySelector("#shop .section-title").hidden=!home;document.querySelector("#shop .collection-toolbar").hidden=!home;document.getElementById("filterPanel").hidden=true;document.getElementById("products").hidden=!home;document.getElementById("productDetails").hidden=page!=="product";document.getElementById("cart").hidden=page!=="cart";if(page==="product")renderProductDetails(id);if(page==="cart")drawCart();window.scrollTo({top:0,behavior:"instant"})}
+function showProduct(id){const productId=Number(id);if(!productId)return;window.detailPhotoIndex=0;window.location.href=location.pathname+"?product="+encodeURIComponent(productId)}
 function showCartPage(){history.pushState(null,"","#cart");setPage("cart")}
-function showHomePage(){history.pushState(null,"","#shop");setPage("home")}
+function showHomePage(){window.location.href=location.pathname}
 function routeFromLocation(){if(location.hash==="#cart"){setPage("cart");return}const m=location.hash.match(/^#product-([0-9]+)$/);if(m){setPage("product",m[1]);return}setPage("home")}
 window.addEventListener("popstate",routeFromLocation);window.addEventListener("hashchange",routeFromLocation);
 
