@@ -382,7 +382,7 @@ src="https://www.facebook.com/tr?id=385402571613523&ev=PageView&noscript=1"
 <div class="admin-actions"><button type="submit">حفظ المنتج</button><button type="button" class="secondary" onclick="resetProductForm()">منتج جديد</button><button type="button" class="secondary" onclick="adminLogout()">خروج</button></div></form><section style="margin-top:24px;border-top:1px solid #eadfc9;padding-top:18px"><h3>منتجات المعرض</h3><button type="button" id="toggleAdminProducts" onclick="toggleAdminProducts()">عرض المنتجات</button><div id="adminProducts" hidden style="margin-top:12px"></div><div id="adminProductDetails" style="margin-top:12px"></div></section><section style="margin-top:24px;border-top:1px solid #eadfc9;padding-top:18px"><h3>طلبات العملاء</h3><button type="button" onclick="loadAdminOrders()">عرض الطلبات</button><div id="adminOrders" style="margin-top:12px"></div></section></div><div id="adminStatus" role="status"></div></section>
 <section id="about" class="section-title" style="margin-top:55px"><h2>عن GOLDEN ANKH</h2><p>معرض لقطع الديكور والتحف المستوحاة من الحضارة المصرية القديمة، جميع المنتجات المعروضة صناعة حديثة وليست آثارًا أصلية.</p></section>
 </main><div class="image-lightbox" id="imageLightbox" hidden role="dialog" aria-modal="true" aria-label="صورة المنتج بالحجم الكبير"><button type="button" id="closeLightbox" aria-label="إغلاق">×</button><img id="lightboxImage" alt=""></div>
-<footer>© 2026 GOLDEN ANKH — THE SPIRIT OF ANCIENT EGYPT<br><span class="visitor-counter">إجمالي الزوار: <strong id="visitorCount">...</strong></span></footer>
+
 <script>
 const API_BASE="https://oudi-pharonic.mangalefi.workers.dev";
 function trackPurchase(orderId,total){
@@ -545,7 +545,7 @@ async function loadAdminOrders(){
  }catch(e){box.textContent=e.message}
 }
 async function updateVisitorCounter(){const out=document.getElementById("visitorCount");try{let id=localStorage.getItem("oudi_visitor_id");if(!id){id=(crypto.randomUUID?crypto.randomUUID():("v"+Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)));localStorage.setItem("oudi_visitor_id",id)}const r=await fetch(API_BASE+"/api/visitors",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});if(!r.ok)throw Error("counter unavailable");const d=await r.json();out.textContent=Number(d.count||0).toLocaleString("en-US")}catch(e){out.textContent="—";console.warn("Visitor counter:",e)}}
-render();drawCart();loadProducts();if("requestIdleCallback" in window){requestIdleCallback(()=>updateVisitorCounter(),{timeout:5000})}else{setTimeout(updateVisitorCounter,2500)}
+render();drawCart();loadProducts();
 let deferredInstallPrompt=null;
 const installButton=document.getElementById("installApp");
 window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false});
