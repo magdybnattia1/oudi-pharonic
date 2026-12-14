@@ -157,6 +157,15 @@ export default {
       await env.PRODUCTS.put(key,JSON.stringify(order));
       return json(order,200,headers);
     }
+    if (url.pathname.startsWith("/api/orders/") && request.method === "DELETE") {
+      if (!(await tokenValid(request,env))) return json({error:"غير مصرح"},401,headers);
+      const id=url.pathname.slice("/api/orders/".length);
+      if(!/^[0-9a-f-]{36}$/i.test(id)) return json({error:"رقم الطلب غير صحيح"},400,headers);
+      const key="order:"+id;
+      if(!(await env.PRODUCTS.get(key))) return json({error:"الطلب غير موجود"},404,headers);
+      await env.PRODUCTS.delete(key);
+      return json({ok:true},200,headers);
+    }
     if (url.pathname === "/api/products" && request.method === "GET") return json(await readProducts(env),200,headers);
     if (url.pathname.startsWith("/api/products")) {
       if (!(await tokenValid(request,env))) return json({error:"غير مصرح"},401,headers);
